@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Stone Paper Scissor Game</title>
+
+    <style>
+
+        body{
+            background-color: rgb(41, 9, 76);
+            text-align: center;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        .container{
+            width: 500px;
+            margin: auto;
+            margin-top: 50px;
+            padding: 20px;
+
+            background-color: rgb(63, 22, 104);
+
+            border: 2px solid white;
+            border-radius: 10px;
+
+            box-shadow: 0px 0px 15px gold;
+        }
+
+        h1{
+            color: white;
+            text-shadow: 0 0 20px gold;
+        }
+
+        button{
+            padding: 12px 20px;
+            margin: 10px;
+
+            font-size: 18px;
+
+            background:linear-gradient(
+                45deg,
+                #ff9800,
+                #ff5722
+            );
+            color: white;
+
+            border: none;
+            border-radius: 5px;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        button:hover{
+            transform: translateY(-5px) scale(1.08);
+            box-shadow: 0 0 20px orange;
+        }
+
+        #emoji{
+            font-size: 80px;
+            margin: 15px;
+        }
+
+        #result{
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        hr{
+            margin: 15px 0;
+        }
+
+
+        #rulesBox{
+
+            display: none;
+
+            width: 300px;
+
+            background-color: white;
+
+            color: black;
+
+            padding: 20px;
+
+            border-radius: 10px;
+
+            border: 2px solid black;
+
+            position: absolute;
+
+            top: 150px;
+
+            left: 50%;
+
+            transform: translateX(-50%);
+            
+        }
+#show{
+  display: flex;
+  align-items: center;
+  justify-content: end;
+}
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+
+ <div  id="show">
+        <button onclick="showRules()">
+            📜 Rules
+        </button>
+       
+ </div>
+        <h2>🎮 🎯 🎲 🎮</h2> 
+        
+        <br>   
+       
+        <h1>✊ STONE PAPER SCISSOR ✌️</h1>
+
+        <button onclick="playGame('stone')">
+            ✊ Stone
+        </button>
+
+        <button onclick="playGame('paper')">
+            ✋ Paper
+        </button>
+
+        <button onclick="playGame('scissor')">
+            ✌️ Scissor
+        </button>
+
+        <br>
+
+      
+        <h1 id="emoji">❓</h1>
+
+        <hr>
+
+        <h3 id="user">
+            👤 You Choose :
+        </h3>
+
+        <h3 id="computer">
+            🤖 Computer Choose :
+        </h3>
+
+        <h2 id="result">
+            Result :
+        </h2>
+
+        <hr>
+
+        <h2>🏆 Score Board</h2>
+
+        <h3 id="playerScore">
+            Player : 0
+        </h3>
+
+        <h3 id="computerScore">
+            Computer : 0
+        </h3>
+
+    </div>
+
+  
+
+    <div id="rulesBox">
+
+        <h2>📜 Game Rules</h2>
+
+        <p>
+            ✊ Stone beats Scissor
+            <br><br>
+
+            ✋ Paper beats Stone
+            <br><br>
+
+            ✌️ Scissor beats Paper
+        </p>
+
+        <button onclick="hideRules()">
+            Close
+        </button>
+
+    </div>
+
+    <script>
+
+        let player = 0;
+        let computer = 0;
+
+        function playGame(userChoice){
+
+            let choices = [
+                "stone",
+                "paper",
+                "scissor"
+            ];
+
+            let computerChoice =
+            choices[Math.floor(Math.random() * 3)];
+
+            let emoji = {
+
+                stone : "✊",
+
+                paper : "✋",
+
+                scissor : "✌️"
+            };
+
+            document.getElementById("emoji").innerHTML =
+            emoji[userChoice];
+
+            document.getElementById("user").innerHTML =
+            "👤 You Choose : " + userChoice;
+
+            document.getElementById("computer").innerHTML =
+            "🤖 Computer Choose : " + computerChoice;
+
+            let result = "";
+
+            if(userChoice == computerChoice){
+
+                result = "🤝 Draw";
+
+                document.getElementById("result").style.color =
+                "yellow";
+            }
+
+            else if(
+
+                (userChoice == "stone" &&
+                computerChoice == "scissor")
+
+                ||
+
+                (userChoice == "paper" &&
+                computerChoice == "stone")
+
+                ||
+
+                (userChoice == "scissor" &&
+                computerChoice == "paper")
+
+            ){
+
+                result = "🎉 You Win";
+
+                player++;
+
+                document.getElementById("playerScore").innerHTML =
+                "Player : " + player;
+
+                document.getElementById("result").style.color =
+                "lightgreen";
+            }
+
+            else{
+
+                result = "😢 Computer Wins";
+
+                computer++;
+
+                document.getElementById("computerScore").innerHTML =
+                "Computer : " + computer;
+
+                document.getElementById("result").style.color =
+                "red";
+            }
+
+            document.getElementById("result").innerHTML =
+            "Result : " + result;
+        }
+
+        function showRules(){
+
+            document.getElementById("rulesBox").style.display =
+            "block";
+        }
+
+        function hideRules(){
+
+            document.getElementById("rulesBox").style.display =
+            "none";
+        }
+
+    </script>
+
+</body>
+</html>
